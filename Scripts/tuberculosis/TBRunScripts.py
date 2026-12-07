@@ -1,5 +1,10 @@
 
+import time
+
 import Scripts.tuberculosis as tuberculosis
+import Scripts.tuberculosis.TBUploadWHOCountryData_Optimized as who_opt
+import Scripts.tuberculosis.TBUploadWHOCountryData_Optimized2 as who_opt2
+
 
 def TBRunScripts():
 
@@ -7,11 +12,20 @@ def TBRunScripts():
     if user_input.lower() in ['y', 'yes']:
         try:
             # Note if you run WHO country data then you should also run fort inputs and outputs afterwards
-            # tuberculosis.create_TB_WHOCountryData('V6')
-            # tuberculosis.upload_TB_WHOCountryData('V6')
+            start = time.time()
+            print("Starting TB scripts...")
+            who_opt.create_TB_WHOCountryData_optimized('V7_Optimized')
+            end = time.time()
+            print(f"TB optimized scripts finished in {end - start} seconds.")
+            # start = time.time()
+            # who_opt2.create_TB_WHOCountryData('V7_Optimized2')
+            # end = time.time()
+            # print(f"TB optimized2 scripts finished in {end - start} seconds.")
+            # tuberculosis.create_TB_WHOCountryData('V7')
+            # tuberculosis.upload_TB_WHOCountryData('V7')
 
-            # tuberculosis.create_TB_fort_input('V7')
-            # tuberculosis.upload_tb_fort_inputs_db('V7')
+            tuberculosis.create_TB_fort_input('V8')
+            # tuberculosis.upload_tb_fort_inputs_db('V8')
 
             # tuberculosis.create_TB_fort_outputs('V8')
             # tuberculosis.upload_tb_fort_outputs_db('V8')
@@ -25,8 +39,8 @@ def TBRunScripts():
             # tuberculosis.create_TB_DyanmicalModelData('V1')
             # tuberculosis.upload_TB_DyanmicalModelData('V1')
 
-            tuberculosis.create_TB_DiagEditorDefaults('V7')
-            # tuberculosis.upload_TB_DiagEditorDefaults('V7')
+            # tuberculosis.create_TB_DiagEditorDefaults('V8')
+            # tuberculosis.upload_TB_DiagEditorDefaults('V8')
 
             # tuberculosis.create_TBScreeningDefaults('')
             # tuberculosis.upload_TBScreeningDefaults('')

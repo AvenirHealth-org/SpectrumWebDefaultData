@@ -23,8 +23,8 @@ def create_TB_WHOCountryData(version):
             return
     # TB_Path = os.getcwd()+'\\Tools\DefaultDataManager\\TB\\'
     
-    default_path = os.getcwd()+'\\' + __name__.split('.')[0] 
-    who_tb_fqname = f'{default_path}\\SourceData\\tuberculosis\\WHO_TB_CountryData2024.xlsx'
+    default_path = os.getcwd()
+    who_tb_fqname = f'{default_path}\\SourceData\\tuberculosis\\WHO_TB_CountryData2025.xlsx'
     xlsx = openpyxl.load_workbook(who_tb_fqname, read_only=False, keep_vba=False, data_only=True, keep_links=False)
     
     # profile = cProfile.Profile()
@@ -161,7 +161,7 @@ def create_TB_WHOCountryData(version):
 
                             row_str = tmp
                             if xlsx[page_name]['BI'+row_str].value==0:
-                                row_str = '221'
+                                row_str = '223' # global totals row
 
                             # Percents
                             country[sector_name]['c_newinc_perc']        = xlsx[page_name]['Q'+row_str].value
@@ -258,27 +258,33 @@ def create_TB_WHOCountryData(version):
                         col_names[col_name] = var_name
 
                     col_letters = {}
-                    for col in xlsx[page_name+'_2024'].columns:
+                    for col in xlsx[page_name+'_2025'].columns:
                         name = col[0]._value
                         if name in col_names:
                             col_letters[col[0]._value] = col[0].column_letter
+                    for col_name in col_names:
+                        if col_name not in col_letters:
+                            col_letters[col_name] = None
+                            # print(f"Column {col_name} not found in sheet {page_name+'_2025'}")
                         
-                    for row in range(1, xlsx[page_name+'_2024'].max_row+1):
+                    for row in range(1, xlsx[page_name+'_2025'].max_row+1):
                         row_str = str(row)
 
-                        if  iso3==xlsx[page_name+'_2024'][col_letters['iso3']+row_str].value:
+                        if  iso3==xlsx[page_name+'_2025'][col_letters['iso3']+row_str].value:
                             for col_name in col_names:
                                 letter = col_letters[col_name]
-                                val = xlsx[page_name+'_2024'][letter+row_str].value
+                                if letter is None:
+                                    continue
+                                val = xlsx[page_name+'_2025'][letter+row_str].value
                                 if not (col_name in country[sector_name]):
                                     country[sector_name][col_name] = [val]
                                 else:
                                     country[sector_name][col_name].append(val)    
                             #log(xlsx[page_name+'_2023']['F'+row_str].value)
-                            if  iso3!=xlsx[page_name+'_2024']['D'+str(row+1)].value:
+                            if  iso3!=xlsx[page_name+'_2025'][col_letters['iso3']+str(row+1)].value:
                                 break
 
-                    country[sector_name]['startYear'] = xlsx[page_name+'_2024']['B2'].value 
+                    country[sector_name]['startYear'] = xlsx[page_name+'_2025'][col_letters['year']+'2'].value
 
 
                 pass
@@ -314,14 +320,14 @@ def upload_TB_WHOCountryData(version):
     connection =  os.environ['AVENIR_SW_DEFAULT_DATA_CONNECTION']
     countries = []
     
-    default_path = os.getcwd()+'\\' + __name__.split('.')[0] 
+    default_path = os.getcwd()
     json_path= default_path+'\\JSONData\\tuberculosis\\countries\\'
     for subdir, dirs, files in os.walk(json_path):
         for file in files:
         # for iso3 in TB_RUN_DEFAULT_COUNTRIES:
             # file = iso3+'_'+version+'.JSON'
             FQName = os.path.join(subdir, file)
-            if version in FQName:
+            if version+'.JSON' in FQName:
                 print(FQName)
                 GB_upload_file(connection, 'tuberculosis', 'countries\\'+file, FQName)
         

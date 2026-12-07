@@ -16,18 +16,19 @@ from SpectrumCommon.Const.GB import GB_Nan
 def create_TB_fort_outputs(version):
     
     # 
-    default_path = os.getcwd()+'\\' + __name__.split('.')[0] 
+    default_path = os.getcwd()
     if not TB_RUN_DEFAULT_COUNTRIES:
     # if True:
-        who_tb_fqname = f'{default_path}\\SourceData\\tuberculosis\\WHO_TB_CountryData2024.xlsx'
+        who_tb_fqname = f'{default_path}\\SourceData\\tuberculosis\\WHO_TB_CountryData2025.xlsx'
         xlsx = openpyxl.load_workbook(who_tb_fqname, read_only=False, keep_vba=False, data_only=True, keep_links=False)
         countries = ['SAMP']
         
-        for country_cell in xlsx['Noti_Distribution']['D']:
+        for country_cell in xlsx['Noti_Distribution']['C']:
             iso3=country_cell.value
             if iso3 == 'SSD':
                 tXf = xlsx['Noti_Distribution'][f'BQ{country_cell.row}'].value
-            countries.append(iso3)
+            if iso3 and (iso3!='iso3'): 
+                countries.append(iso3)
             # iso3=country_cell.value
     else:
         countries = TB_RUN_DEFAULT_COUNTRIES 
@@ -38,7 +39,7 @@ def create_TB_fort_outputs(version):
     # #     # # tXf = xlsx['Noti_Distribution'][f'BQ{country_cell.row}'].value
         # iso3=country_cell.value
 
-    for iso3 in TB_RUN_DEFAULT_COUNTRIES:
+    for iso3 in countries:
     #     tXf = 0.0298
     #     tXp = 0.2450
         # if iso3 == 'STP':

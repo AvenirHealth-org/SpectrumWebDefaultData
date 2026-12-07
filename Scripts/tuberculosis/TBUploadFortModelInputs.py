@@ -12,8 +12,8 @@ from AvenirCommon.Util import GBRange
 
 
 def create_TB_fort_input(version):    
-    default_path = os.getcwd()+'\\' + __name__.split('.')[0] 
-    who_tb_fqname = f'{default_path}\\SourceData\\tuberculosis\\WHO_TB_CountryData2024.xlsx'
+    default_path = os.getcwd()
+    who_tb_fqname = f'{default_path}\\SourceData\\tuberculosis\\WHO_TB_CountryData2025.xlsx'
     xlsx = openpyxl.load_workbook(who_tb_fqname, read_only=False, keep_vba=False, data_only=True, keep_links=False)
 
     failed_countries = []
@@ -36,11 +36,11 @@ def create_TB_fort_input(version):
                 "pHat": [],
                 "sEp" : []
             }
-            sheet = xlsx['TB_burden_countries_2024']
+            sheet = xlsx['TB_burden_countries_2025']
             for row in range(1, sheet.max_row+1):
                 row_str = str(row)
-                if  iso3==sheet['D'+row_str].value:
-                    year          = sheet['B'+row_str].value
+                if  iso3==sheet['C'+row_str].value:
+                    year          = sheet['F'+row_str].value
                     e_inc_num     = sheet['K'+row_str].value
                     e_inc_num_hi  = sheet['M'+row_str].value
                     e_inc_num_lo  = sheet['L'+row_str].value
@@ -65,11 +65,11 @@ def create_TB_fort_input(version):
                     fort_input["sEp" ].append(0.0305) # 3.05%
 
 
-            sheet = xlsx['TB_notifications_2024']
+            sheet = xlsx['TB_notifications_2025']
             for row in range(1, sheet.max_row+1):
                 row_str = str(row)
-                if  iso3==sheet['D'+row_str].value:
-                    year = sheet['B'+row_str].value
+                if  iso3==sheet['C'+row_str].value:
+                    year = sheet['F'+row_str].value
                     if year>= fort_input["year"][0]:
                         # notif = sheet['AB'+row_str].value
                         # ret_nrel = sheet['Z'+row_str].value
@@ -79,7 +79,7 @@ def create_TB_fort_input(version):
                         # c_newinc = c_newinc if c_newinc!=None else 0 
                         # ret_nrel = ret_nrel if ret_nrel!=None else 0 
                         
-                        noti =  sheet['AB'+row_str].value 
+                        noti =  sheet['AJ'+row_str].value # c_notifcations (total notifications)
                         if not noti: 
                             noti = 0
                         noti_hi = (1+0.15)*noti

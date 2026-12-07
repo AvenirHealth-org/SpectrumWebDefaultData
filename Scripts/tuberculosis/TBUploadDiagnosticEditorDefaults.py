@@ -14,7 +14,7 @@ from SpectrumCommon.Const.GB import GB_Nan
 def create_TB_DiagEditorDefaults(version):
     
     # TB_Path = os.getcwd()+'\Tools\DefaultDataManager\TB\\'
-    FQName = f'{os.getcwd()}\\SourceData\\tuberculosis\\TBDiagnosticEditorDefaults2024.xlsx'
+    FQName = f'{os.getcwd()}\\SourceData\\tuberculosis\\TBDiagnosticEditorDefaults_2026 10 28.xlsx'
     xlsx = openpyxl.load_workbook(FQName, read_only=False, keep_vba=False, data_only=True, keep_links=True)
     
     diagnosticEditorDefaults = {}
@@ -101,15 +101,15 @@ def create_TB_DiagEditorDefaults(version):
         
     # os.makedirs(TB_Path+'\JSON\diag\\', exist_ok=True)
     
-    os.makedirs(default_path+'\\JSONData\\tuberculosis\\diag\\', exist_ok=True)
-    with open(default_path+'\\JSONData\\tuberculosis\\diag\\diagnosticEditorDefaults'+version+'.JSON', 'w') as f:
+    os.makedirs('\\JSONData\\tuberculosis\\diag\\', exist_ok=True)
+    with open('\\JSONData\\tuberculosis\\diag\\diagnosticEditorDefaults'+version+'.JSON', 'w') as f:
         ujson.dump(diagnosticEditorDefaults, f)
     # with open(TB_Path+'\JSON\diag\diagnosticEditorDefaults'+version+'.JSON', 'w') as f:
 
 def upload_TB_DiagEditorDefaults(version):
     connection =  os.environ['AVENIR_SW_DEFAULT_DATA_CONNECTION']
     
-    FQName = f'{os.getcwd()}\\JSONData\\tuberculosis\\diag\\diagnosticEditorDefaults'+version+'.JSON'
+    FQName = f'\\JSONData\\tuberculosis\\diag\\diagnosticEditorDefaults'+version+'.JSON'
     log(FQName)
     GB_upload_file(connection, 'tuberculosis', 'diagnosticDefaults_'+version+'.JSON', FQName)
         

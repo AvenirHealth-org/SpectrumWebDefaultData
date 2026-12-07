@@ -34,6 +34,9 @@ from SpectrumCommon.Const.BG.BGConst import *
 from SpectrumCommon.Const.LG.LGConst import *
 
 from AvenirCommon.Keys import store_keys_in_env
+
+from Scripts import tuberculosis
+store_keys_in_env()
 from multiprocessing import freeze_support
 
 # from Scripts.globals import GBRunScripts
@@ -48,11 +51,13 @@ def run_scripts():
         env="development"
     )
 
+
+
     # GBRunScripts()
     # aim.AMRunScripts()
     # demproj.DPRunScripts()
     # famplan.FPRunScripts()
-    # tuberculosis.TBRunScripts()
+tuberculosis.TBRunScripts()
     # supplychain.LGRunScripts()
 
 
